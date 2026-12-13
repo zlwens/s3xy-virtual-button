@@ -11,6 +11,22 @@ You can:
 
 ---
 
+## ESP32-C3 Super Mini fork
+
+This fork adapts the project for the **ESP32-C3 Super Mini** board, using its onboard BOOT button as the physical S3XY button. Upstream project: [Beat-YT/s3xy-virtual-button](https://github.com/Beat-YT/s3xy-virtual-button) (MIT License).
+
+- Onboard BOOT button: **GPIO9**, active-low, internal pull-up, 30 ms debounce
+- Onboard blue LED: **GPIO8**, active-low (slow blink = advertising, solid = connected, blink feedback on send)
+- Gestures: single click, double click (350 ms window), long press (700 ms)
+- Build: `pio run -e esp32-c3-supermini` (PlatformIO platform pinned to `espressif32@6.12.0`, because newer Arduino-ESP32 cores removed the classic BLE API header `BLE2902.h` used by upstream)
+- Prebuilt firmware is attached to the GitHub Release: flash the merged image at `0x0`, or the app image at `0x10000`
+- Full flashing and pairing guide (Chinese): [docs/esp32-c3-supermini-zh.md](docs/esp32-c3-supermini-zh.md)
+- Status: flashed and tested successfully on real hardware (2026-12-13) — pairing with the Commander and single/double/long-press actions work
+
+Note: holding BOOT while powering up enters download mode; after a normal boot it works as a regular button. Test in a parked car before using it on the road.
+
+---
+
 ## 📦 Why I Made This
 
 One night I got fed up with the S3XY Commander and expensive buttons.  
